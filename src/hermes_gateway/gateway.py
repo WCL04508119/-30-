@@ -30,16 +30,17 @@ def default_pidfile_path() -> Path:
     return Path(runtime_dir) / "hermes-gateway.pid"
 
 
-def run(pidfile_path: Optional[Path] = None) -> int:
+def run(pidfile_path: Optional[Path] = None, *, force: bool = False) -> int:
     """Entry point for `hermes gateway`. Returns a process exit code."""
     print(BANNER, flush=True)
 
     path = pidfile_path or default_pidfile_path()
     try:
-        with PidFile(path):
+        with PidFile(path, force=force):
             return asyncio.run(_serve())
     except PidFileLockedError as e:
         log.error("another gateway instance is already running (%s)", e)
+        log.error("run `hermes doctor` to inspect, or `hermes gateway --force` to evict.")
         return 1
     except KeyboardInterrupt:
         log.info("shutdown requested")
