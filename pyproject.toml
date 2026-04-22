@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-gateway"
+version = "0.1.0"
+description = "Hermes Gateway — messaging platforms + cron scheduler"
+requires-python = ">=3.11"
+readme = "README.md"
+
+[project.scripts]
+hermes = "hermes_gateway.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["hermes_gateway*", "rubiks_cube*"]
